@@ -45,11 +45,15 @@ class TestWeatherTool:
             mock_client = AsyncMock()
             mock_response = AsyncMock()
             mock_response.json.return_value = mock_weather_response  # json() is sync in httpx!
-            mock_response.raise_for_status.return_value = None
+            mock_response.raise_for_status = lambda: None  # raise_for_status() is also sync
             
-            mock_client.get.return_value = mock_response
+            # client.get() is async, so it returns a coroutine
+            async def mock_get(*args, **kwargs):
+                return mock_response
+            
+            mock_client.get = mock_get
             mock_client.__aenter__.return_value = mock_client
-            mock_client.__aexit__.return_value = None
+            mock_client.__aexit__.return_value = AsyncMock()
             mock_client_class.return_value = mock_client
 
             result = await weather_tool.execute(location="San Francisco")
@@ -131,11 +135,14 @@ class TestNewsTool:
             mock_client = AsyncMock()
             mock_response = AsyncMock()
             mock_response.json.return_value = mock_news_response
-            mock_response.raise_for_status.return_value = None
+            mock_response.raise_for_status = lambda: None
             
-            mock_client.get.return_value = mock_response
+            async def mock_get(*args, **kwargs):
+                return mock_response
+            
+            mock_client.get = mock_get
             mock_client.__aenter__.return_value = mock_client
-            mock_client.__aexit__.return_value = None
+            mock_client.__aexit__.return_value = AsyncMock()
             mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(query="technology")
@@ -153,11 +160,14 @@ class TestNewsTool:
             mock_client = AsyncMock()
             mock_response = AsyncMock()
             mock_response.json.return_value = mock_news_response
-            mock_response.raise_for_status.return_value = None
+            mock_response.raise_for_status = lambda: None
             
-            mock_client.get.return_value = mock_response
+            async def mock_get(*args, **kwargs):
+                return mock_response
+            
+            mock_client.get = mock_get
             mock_client.__aenter__.return_value = mock_client
-            mock_client.__aexit__.return_value = None
+            mock_client.__aexit__.return_value = AsyncMock()
             mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(category="business")
@@ -173,11 +183,14 @@ class TestNewsTool:
             mock_client = AsyncMock()
             mock_response = AsyncMock()
             mock_response.json.return_value = mock_news_response
-            mock_response.raise_for_status.return_value = None
+            mock_response.raise_for_status = lambda: None
             
-            mock_client.get.return_value = mock_response
+            async def mock_get(*args, **kwargs):
+                return mock_response
+            
+            mock_client.get = mock_get
             mock_client.__aenter__.return_value = mock_client
-            mock_client.__aexit__.return_value = None
+            mock_client.__aexit__.return_value = AsyncMock()
             mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(query="AI", limit=1)
