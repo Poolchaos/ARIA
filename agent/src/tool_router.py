@@ -1,7 +1,7 @@
 """Tool router for ARIA agent - handles tool selection and execution."""
 from typing import Any, Dict, List, Optional
 import json
-from .tools import Tool, ToolResult, CalendarTool, TimeTool, WeatherTool, NewsTool
+from .tools import Tool, ToolResult, CalendarTool, TimeTool, WeatherTool, NewsTool, WebSearchTool
 
 
 class ToolRouter:
@@ -17,6 +17,7 @@ class ToolRouter:
             TimeTool(),
             WeatherTool(),
             NewsTool(),
+            WebSearchTool(),
             CalendarTool(),
         ]
 
