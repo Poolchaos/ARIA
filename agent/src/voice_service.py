@@ -121,13 +121,80 @@ class VoiceService:
 
     async def _get_gemini_response(self, prompt: str, context: Optional[Dict] = None) -> str:
         """Get response from Gemini API."""
-        # Placeholder for Gemini implementation
-        return "Gemini integration coming soon."
+        if not self.gemini_api_key:
+            raise ValueError("GEMINI_API_KEY not configured")
+
+        try:
+            import httpx
+
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={self.gemini_api_key}"
+
+            system_prompt = self._build_system_prompt(context)
+
+            headers = {
+                "Content-Type": "application/json",
+            }
+
+            data = {
+                "contents": [{
+                    "parts": [{
+                        "text": f"{system_prompt}\n\nUser: {prompt}"
+                    }]
+                }],
+                "generationConfig": {
+                    "temperature": 0.7,
+                    "maxOutputTokens": 1024,
+                }
+            }
+
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(url, json=data, headers=headers)
+                response.raise_for_status()
+                result = response.json()
+
+                return result["candidates"][0]["content"]["parts"][0]["text"]
+
+        except Exception as e:
+            print(f"Gemini API error: {e}")
+            return "I'm sorry, I encountered an error processing your request."
 
     async def _get_openai_response(self, prompt: str, context: Optional[Dict] = None) -> str:
         """Get response from OpenAI API."""
-        # Placeholder for OpenAI implementation
-        return "OpenAI integration coming soon."
+        if not self.openai_api_key:
+            raise ValueError("OPENAI_API_KEY not configured")
+
+        try:
+            import httpx
+
+            url = "https://api.openai.com/v1/chat/completions"
+
+            system_prompt = self._build_system_prompt(context)
+
+            headers = {
+                "Authorization": f"Bearer {self.openai_api_key}",
+                "Content-Type": "application/json",
+            }
+
+            data = {
+                "model": "gpt-4o-mini",
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": prompt}
+                ],
+                "max_tokens": 1024,
+                "temperature": 0.7,
+            }
+
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(url, json=data, headers=headers)
+                response.raise_for_status()
+                result = response.json()
+
+                return result["choices"][0]["message"]["content"]
+
+        except Exception as e:
+            print(f"OpenAI API error: {e}")
+            return "I'm sorry, I encountered an error processing your request."
 
     def _build_system_prompt(self, context: Optional[Dict] = None) -> str:
         """Build system prompt with user context."""
