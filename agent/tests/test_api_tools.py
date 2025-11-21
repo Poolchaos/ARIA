@@ -40,12 +40,17 @@ class TestWeatherTool:
     @pytest.mark.asyncio
     async def test_get_weather_success(self, weather_tool, mock_weather_response, mock_env_vars):
         """Test successful weather fetch."""
-        with patch("httpx.AsyncClient.get") as mock_get:
-            # Mock the async response methods
+        with patch("httpx.AsyncClient") as mock_client_class:
+            # Mock the async context manager and response
+            mock_client = AsyncMock()
             mock_response = AsyncMock()
-            mock_response.json = AsyncMock(return_value=mock_weather_response)
-            mock_response.raise_for_status = AsyncMock()
-            mock_get.return_value = mock_response
+            mock_response.json.return_value = mock_weather_response  # json() is sync in httpx!
+            mock_response.raise_for_status.return_value = None
+            
+            mock_client.get.return_value = mock_response
+            mock_client.__aenter__.return_value = mock_client
+            mock_client.__aexit__.return_value = None
+            mock_client_class.return_value = mock_client
 
             result = await weather_tool.execute(location="San Francisco")
 
@@ -121,12 +126,17 @@ class TestNewsTool:
     @pytest.mark.asyncio
     async def test_get_news_by_query(self, news_tool, mock_news_response, mock_env_vars):
         """Test fetching news by search query."""
-        with patch("httpx.AsyncClient.get") as mock_get:
-            # Mock the async response methods
+        with patch("httpx.AsyncClient") as mock_client_class:
+            # Mock the async context manager and response
+            mock_client = AsyncMock()
             mock_response = AsyncMock()
-            mock_response.json = AsyncMock(return_value=mock_news_response)
-            mock_response.raise_for_status = AsyncMock()
-            mock_get.return_value = mock_response
+            mock_response.json.return_value = mock_news_response
+            mock_response.raise_for_status.return_value = None
+            
+            mock_client.get.return_value = mock_response
+            mock_client.__aenter__.return_value = mock_client
+            mock_client.__aexit__.return_value = None
+            mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(query="technology")
 
@@ -138,12 +148,17 @@ class TestNewsTool:
     @pytest.mark.asyncio
     async def test_get_news_by_category(self, news_tool, mock_news_response, mock_env_vars):
         """Test fetching news by category."""
-        with patch("httpx.AsyncClient.get") as mock_get:
-            # Mock the async response methods
+        with patch("httpx.AsyncClient") as mock_client_class:
+            # Mock the async context manager and response
+            mock_client = AsyncMock()
             mock_response = AsyncMock()
-            mock_response.json = AsyncMock(return_value=mock_news_response)
-            mock_response.raise_for_status = AsyncMock()
-            mock_get.return_value = mock_response
+            mock_response.json.return_value = mock_news_response
+            mock_response.raise_for_status.return_value = None
+            
+            mock_client.get.return_value = mock_response
+            mock_client.__aenter__.return_value = mock_client
+            mock_client.__aexit__.return_value = None
+            mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(category="business")
 
@@ -153,12 +168,17 @@ class TestNewsTool:
     @pytest.mark.asyncio
     async def test_get_news_limit_results(self, news_tool, mock_news_response, mock_env_vars):
         """Test limiting number of news results."""
-        with patch("httpx.AsyncClient.get") as mock_get:
-            # Mock the async response methods
+        with patch("httpx.AsyncClient") as mock_client_class:
+            # Mock the async context manager and response
+            mock_client = AsyncMock()
             mock_response = AsyncMock()
-            mock_response.json = AsyncMock(return_value=mock_news_response)
-            mock_response.raise_for_status = AsyncMock()
-            mock_get.return_value = mock_response
+            mock_response.json.return_value = mock_news_response
+            mock_response.raise_for_status.return_value = None
+            
+            mock_client.get.return_value = mock_response
+            mock_client.__aenter__.return_value = mock_client
+            mock_client.__aexit__.return_value = None
+            mock_client_class.return_value = mock_client
 
             result = await news_tool.execute(query="AI", limit=1)
 
