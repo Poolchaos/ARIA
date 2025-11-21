@@ -181,7 +181,7 @@ class VoiceService:
         return claude_tools
 
     async def _get_gemini_response(self, prompt: str, context: Optional[Dict] = None) -> str:
-        """Get response from Gemini API."""
+        """Get response from Gemini API with tool support."""
         if not self.gemini_api_key:
             raise ValueError("GEMINI_API_KEY not configured")
 
@@ -189,12 +189,14 @@ class VoiceService:
             import httpx
 
             url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={self.gemini_api_key}"
-
             system_prompt = self._build_system_prompt(context)
 
             headers = {
                 "Content-Type": "application/json",
             }
+
+            # Get tool definitions in Gemini format
+            tools = self._get_gemini_tools()
 
             data = {
                 "contents": [{
@@ -202,6 +204,7 @@ class VoiceService:
                         "text": f"{system_prompt}\n\nUser: {prompt}"
                     }]
                 }],
+                "tools": tools,
                 "generationConfig": {
                     "temperature": 0.7,
                     "maxOutputTokens": 1024,
@@ -213,14 +216,71 @@ class VoiceService:
                 response.raise_for_status()
                 result = response.json()
 
-                return result["candidates"][0]["content"]["parts"][0]["text"]
+                candidate = result["candidates"][0]
+                parts = candidate["content"]["parts"]
+
+                # Check for function calls
+                function_calls = [p for p in parts if "functionCall" in p]
+
+                if function_calls:
+                    # Execute function calls and get results
+                    function_responses = []
+
+                    for fc in function_calls:
+                        func_name = fc["functionCall"]["name"]
+                        func_args = fc["functionCall"].get("args", {})
+
+                        # Execute the tool
+                        tool_result = await self.tool_router.execute_tool(
+                            func_name,
+                            func_args
+                        )
+
+                        function_responses.append({
+                            "functionResponse": {
+                                "name": func_name,
+                                "response": {
+                                    "result": tool_result.data if tool_result.success else {"error": tool_result.error}
+                                }
+                            }
+                        })
+
+                    # Send function results back to Gemini
+                    data["contents"].append({
+                        "parts": function_responses
+                    })
+
+                    # Get final response
+                    response2 = await client.post(url, json=data, headers=headers)
+                    response2.raise_for_status()
+                    result2 = response2.json()
+
+                    return result2["candidates"][0]["content"]["parts"][0]["text"]
+
+                # No function calls, return text response
+                text_parts = [p["text"] for p in parts if "text" in p]
+                return " ".join(text_parts) if text_parts else "I apologize, I couldn't generate a response."
 
         except Exception as e:
             print(f"Gemini API error: {e}")
             return "I'm sorry, I encountered an error processing your request."
 
+    def _get_gemini_tools(self) -> List[Dict]:
+        """Convert tool definitions to Gemini's format."""
+        gemini_functions = []
+        for tool_def in self.tool_router.get_tool_definitions():
+            gemini_functions.append({
+                "name": tool_def["name"],
+                "description": tool_def["description"],
+                "parameters": tool_def["parameters"]
+            })
+
+        return [{
+            "functionDeclarations": gemini_functions
+        }]
+
     async def _get_openai_response(self, prompt: str, context: Optional[Dict] = None) -> str:
-        """Get response from OpenAI API."""
+        """Get response from OpenAI API with tool support."""
         if not self.openai_api_key:
             raise ValueError("OPENAI_API_KEY not configured")
 
@@ -228,7 +288,6 @@ class VoiceService:
             import httpx
 
             url = "https://api.openai.com/v1/chat/completions"
-
             system_prompt = self._build_system_prompt(context)
 
             headers = {
@@ -236,14 +295,21 @@ class VoiceService:
                 "Content-Type": "application/json",
             }
 
+            # Get tool definitions in OpenAI format
+            tools = self._get_openai_tools()
+
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ]
+
             data = {
                 "model": "gpt-4o-mini",
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt}
-                ],
+                "messages": messages,
                 "max_tokens": 1024,
                 "temperature": 0.7,
+                "tools": tools,
+                "tool_choice": "auto",
             }
 
             async with httpx.AsyncClient(timeout=60.0) as client:
@@ -251,11 +317,59 @@ class VoiceService:
                 response.raise_for_status()
                 result = response.json()
 
-                return result["choices"][0]["message"]["content"]
+                message = result["choices"][0]["message"]
+
+                # Check if OpenAI wants to use a tool
+                if message.get("tool_calls"):
+                    # Process tool calls
+                    for tool_call in message["tool_calls"]:
+                        function = tool_call["function"]
+                        tool_name = function["name"]
+                        tool_args = json.loads(function["arguments"])
+
+                        # Execute the tool
+                        tool_result = await self.tool_router.execute_tool(
+                            tool_name,
+                            tool_args
+                        )
+
+                        # Add assistant message and tool result to conversation
+                        messages.append(message)
+                        messages.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call["id"],
+                            "name": tool_name,
+                            "content": json.dumps(tool_result.data) if tool_result.success else tool_result.error
+                        })
+
+                    # Get final response with tool results
+                    data["messages"] = messages
+                    response2 = await client.post(url, json=data, headers=headers)
+                    response2.raise_for_status()
+                    result2 = response2.json()
+
+                    return result2["choices"][0]["message"]["content"]
+
+                # No tool use, return direct response
+                return message["content"]
 
         except Exception as e:
             print(f"OpenAI API error: {e}")
             return "I'm sorry, I encountered an error processing your request."
+
+    def _get_openai_tools(self) -> List[Dict]:
+        """Convert tool definitions to OpenAI's format."""
+        openai_tools = []
+        for tool_def in self.tool_router.get_tool_definitions():
+            openai_tools.append({
+                "type": "function",
+                "function": {
+                    "name": tool_def["name"],
+                    "description": tool_def["description"],
+                    "parameters": tool_def["parameters"]
+                }
+            })
+        return openai_tools
 
     def _build_system_prompt(self, context: Optional[Dict] = None) -> str:
         """Build system prompt with user context."""
