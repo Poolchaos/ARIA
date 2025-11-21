@@ -7,6 +7,7 @@ import { ParticleWave } from '@/components/auth/ParticleWave';
 import { LogOut, Calendar, ShoppingCart, Wallet, Package, Mic, Info, X, Edit2, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { playVoice } from '@/services/audioService';
+import { conversationService } from '@/services/conversationService';
 import { SettingsModal } from '@/components/settings/SettingsModal';
 import { getIntentService } from '@/services/intentService';
 import { getActionRouter } from '@/services/actionHandlers';
@@ -183,6 +184,9 @@ export function HomePage() {
       setIsProcessing(true);
       isProcessingRef.current = true;
 
+      // Log user's command
+      conversationService.logMessage('user', transcript);
+
       // Pause voice recognition while processing
       if (recognitionRef.current && isRecognitionRunning.current) {
         recognitionRef.current.stop();
@@ -205,6 +209,12 @@ export function HomePage() {
       // Ask for confirmation
       const confirmationMessage = `I heard you say: "${transcript}". Is that correct?`;
       await speak(confirmationMessage);
+
+      // Log AI's confirmation request
+      conversationService.logMessage('ai', confirmationMessage, {
+        tone: 'professional',
+        topic: 'confirmation',
+      });
 
       // Set flag to wait for confirmation
       isListeningRef.current = true;
@@ -551,6 +561,13 @@ export function HomePage() {
           // No name available, use generic responses
           response = WAKE_WORD_RESPONSES[Math.floor(Math.random() * WAKE_WORD_RESPONSES.length)];
         }
+
+        // Log wake word interaction
+        conversationService.logMessage('user', transcript);
+        conversationService.logMessage('ai', response, {
+          tone: 'friendly',
+          topic: 'greeting',
+        });
 
         speak(response);
         return; // Wait for next command

@@ -1,27 +1,30 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import request from 'supertest';
 import { PrismaClient } from '@prisma/client';
 import { app } from '../../src/app';
+
+// Mock the Google Cloud TTS module to avoid import errors in tests
+vi.mock('@google-cloud/text-to-speech', () => ({
+  v1: {
+    TextToSpeechClient: vi.fn().mockImplementation(() => ({
+      synthesizeSpeech: vi.fn().mockResolvedValue([{ audioContent: Buffer.from('') }]),
+    })),
+  },
+}));
 
 const prisma = new PrismaClient();
 
 describe('Authentication Integration Tests', () => {
   beforeAll(async () => {
-    // Ensure clean database state
-    await prisma.refreshToken.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.household.deleteMany();
-  });
+    // Skip cleanup - MongoDB free tier doesn't support transactions
+  }, 30000);
 
   afterAll(async () => {
     await prisma.$disconnect();
-  });
+  }, 30000);
 
   beforeEach(async () => {
-    // Clean up before each test
-    await prisma.refreshToken.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.household.deleteMany();
+    // Skip cleanup - tests should be isolated via unique emails
   });
 
   describe('POST /auth/register', () => {
