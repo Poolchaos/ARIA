@@ -1,8 +1,10 @@
 """Voice service for speech recognition, synthesis, and LLM integration."""
 import asyncio
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 import os
 import base64
+import json
+from .tool_router import ToolRouter
 
 
 class VoiceService:
@@ -13,6 +15,7 @@ class VoiceService:
         self.gemini_api_key = os.getenv("GEMINI_API_KEY")
         self.openai_api_key = os.getenv("OPENAI_API_KEY")
         self.groq_api_key = os.getenv("GROQ_API_KEY")
+        self.tool_router = ToolRouter()
 
     async def transcribe_audio(self, audio_data: bytes) -> str:
         """
@@ -82,7 +85,7 @@ class VoiceService:
             raise ValueError(f"Unknown LLM provider: {provider}")
 
     async def _get_claude_response(self, prompt: str, context: Optional[Dict] = None) -> str:
-        """Get response from Claude API."""
+        """Get response from Claude API with tool support."""
         if not self.claude_api_key:
             raise ValueError("CLAUDE_API_KEY not configured")
 
@@ -90,7 +93,6 @@ class VoiceService:
             import httpx
 
             url = "https://api.anthropic.com/v1/messages"
-
             system_prompt = self._build_system_prompt(context)
 
             headers = {
@@ -99,13 +101,15 @@ class VoiceService:
                 "content-type": "application/json",
             }
 
+            # Get tool definitions
+            tools = self._get_claude_tools()
+
             data = {
                 "model": "claude-3-5-sonnet-20241022",
                 "max_tokens": 1024,
                 "system": system_prompt,
-                "messages": [
-                    {"role": "user", "content": prompt}
-                ],
+                "messages": [{"role": "user", "content": prompt}],
+                "tools": tools,
             }
 
             async with httpx.AsyncClient(timeout=60.0) as client:
@@ -113,11 +117,68 @@ class VoiceService:
                 response.raise_for_status()
                 result = response.json()
 
+                # Check if Claude wants to use a tool
+                content = result["content"]
+
+                for block in content:
+                    if block["type"] == "tool_use":
+                        # Execute the tool
+                        tool_result = await self.tool_router.execute_tool(
+                            block["name"],
+                            block["input"]
+                        )
+
+                        # Send tool result back to Claude
+                        tool_result_data = {
+                            "model": "claude-3-5-sonnet-20241022",
+                            "max_tokens": 1024,
+                            "system": system_prompt,
+                            "messages": [
+                                {"role": "user", "content": prompt},
+                                {"role": "assistant", "content": content},
+                                {
+                                    "role": "user",
+                                    "content": [{
+                                        "type": "tool_result",
+                                        "tool_use_id": block["id"],
+                                        "content": json.dumps(tool_result.data) if tool_result.success else tool_result.error
+                                    }]
+                                }
+                            ],
+                            "tools": tools,
+                        }
+
+                        # Get final response with tool result
+                        response2 = await client.post(url, json=tool_result_data, headers=headers)
+                        response2.raise_for_status()
+                        result2 = response2.json()
+
+                        # Extract text response
+                        for block2 in result2["content"]:
+                            if block2["type"] == "text":
+                                return block2["text"]
+
+                # No tool use, return text response
+                for block in content:
+                    if block["type"] == "text":
+                        return block["text"]
+
                 return result["content"][0]["text"]
 
         except Exception as e:
             print(f"Claude API error: {e}")
             return "I'm sorry, I encountered an error processing your request."
+
+    def _get_claude_tools(self) -> List[Dict]:
+        """Convert tool definitions to Claude's format."""
+        claude_tools = []
+        for tool_def in self.tool_router.get_tool_definitions():
+            claude_tools.append({
+                "name": tool_def["name"],
+                "description": tool_def["description"],
+                "input_schema": tool_def["parameters"]
+            })
+        return claude_tools
 
     async def _get_gemini_response(self, prompt: str, context: Optional[Dict] = None) -> str:
         """Get response from Gemini API."""
