@@ -41,8 +41,11 @@ class TestWeatherTool:
     async def test_get_weather_success(self, weather_tool, mock_weather_response, mock_env_vars):
         """Test successful weather fetch."""
         with patch("httpx.AsyncClient.get") as mock_get:
-            mock_get.return_value.json.return_value = mock_weather_response
-            mock_get.return_value.raise_for_status = AsyncMock()
+            # Mock the async response methods
+            mock_response = AsyncMock()
+            mock_response.json = AsyncMock(return_value=mock_weather_response)
+            mock_response.raise_for_status = AsyncMock()
+            mock_get.return_value = mock_response
 
             result = await weather_tool.execute(location="San Francisco")
 
@@ -119,8 +122,11 @@ class TestNewsTool:
     async def test_get_news_by_query(self, news_tool, mock_news_response, mock_env_vars):
         """Test fetching news by search query."""
         with patch("httpx.AsyncClient.get") as mock_get:
-            mock_get.return_value.json.return_value = mock_news_response
-            mock_get.return_value.raise_for_status = AsyncMock()
+            # Mock the async response methods
+            mock_response = AsyncMock()
+            mock_response.json = AsyncMock(return_value=mock_news_response)
+            mock_response.raise_for_status = AsyncMock()
+            mock_get.return_value = mock_response
 
             result = await news_tool.execute(query="technology")
 
@@ -133,8 +139,11 @@ class TestNewsTool:
     async def test_get_news_by_category(self, news_tool, mock_news_response, mock_env_vars):
         """Test fetching news by category."""
         with patch("httpx.AsyncClient.get") as mock_get:
-            mock_get.return_value.json.return_value = mock_news_response
-            mock_get.return_value.raise_for_status = AsyncMock()
+            # Mock the async response methods
+            mock_response = AsyncMock()
+            mock_response.json = AsyncMock(return_value=mock_news_response)
+            mock_response.raise_for_status = AsyncMock()
+            mock_get.return_value = mock_response
 
             result = await news_tool.execute(category="business")
 
@@ -145,8 +154,11 @@ class TestNewsTool:
     async def test_get_news_limit_results(self, news_tool, mock_news_response, mock_env_vars):
         """Test limiting number of news results."""
         with patch("httpx.AsyncClient.get") as mock_get:
-            mock_get.return_value.json.return_value = mock_news_response
-            mock_get.return_value.raise_for_status = AsyncMock()
+            # Mock the async response methods
+            mock_response = AsyncMock()
+            mock_response.json = AsyncMock(return_value=mock_news_response)
+            mock_response.raise_for_status = AsyncMock()
+            mock_get.return_value = mock_response
 
             result = await news_tool.execute(query="AI", limit=1)
 
