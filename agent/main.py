@@ -1,3 +1,6 @@
+# Copyright (c) 2025 Phillip-Juan van der Berg (https://github.com/Poolchaos/ARIA)
+# Licensed under PolyForm Noncommercial License 1.0.0
+# Commercial use forbidden without explicit permission from Phillip-Juan van der Berg
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel

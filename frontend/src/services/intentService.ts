@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Phillip-Juan van der Berg (https://github.com/Poolchaos/ARIA)
+// Licensed under PolyForm Noncommercial License 1.0.0
+// Commercial use forbidden without explicit permission from Phillip-Juan van der Berg
 /**
  * Intent Service - LLM-powered intent classification and action routing
  * Analyzes user speech to determine intent, extract entities, and route to appropriate handlers

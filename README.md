@@ -1,13 +1,23 @@
 # ARIA: Adaptive Responsive Intelligence Assistant
 
-**A privacy-first, multi-user household voice assistant**
+🚧 **WORK IN PROGRESS** - Expect breaking changes, incomplete features, and active development
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%203.0-blue.svg)](LICENSE)
+**A privacy-first, multi-user household voice assistant with voice authentication and hands-free navigation**
+
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-red.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61dafb)](https://react.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ed)](https://www.docker.com/)
 
+> ⚠️ **Beta Software**: This is experimental software under active development. Features may be incomplete, APIs may change, and bugs are expected. Use at your own risk.
+
 ARIA is a self-hosted voice assistant designed for small households (2-5 members) to coordinate calendars, manage tasks, share shopping lists, track budgets, and stay organized—all through natural conversation.
+
+**Key Features:**
+- 🎙️ **Voice Authentication**: Particle-based visual auth system with voice guidance
+- 🗣️ **Hands-Free Navigation**: Wake-word activation, voice command confirmation
+- 🔒 **Privacy-First**: Self-hosted, zero telemetry, all data stays local
+- 🎨 **Audio-Reactive UI**: Real-time soundwave visualization synced to voice
 
 ## Features
 
@@ -161,19 +171,27 @@ See [Project Plan](docs/plans/project-plan.md) for detailed roadmap.
 
 ## License
 
-**AGPL-3.0 License** - Open source with copyleft protection
+**PolyForm Noncommercial License 1.0.0**
 
-Copyright (c) 2025 Artemis Innovations
+Copyright (c) 2025 Phillip-Juan van der Berg
 
-This project is licensed under the GNU Affero General Public License v3.0:
-- ✅ Free to use, modify, and distribute
-- ✅ Must share source code of modifications
-- ✅ Network use (SaaS) requires sharing source code
-- ❌ Commercial use requires explicit permission
+- ✅ **Free for personal use, learning, and research**
+- ✅ **Free for nonprofits, educational institutions, and open source projects**
+- ✅ **Modify and distribute with attribution**
+- ❌ **Commercial use forbidden without explicit permission**
 
-See [LICENSE](LICENSE) file for full text.
+**What is Commercial Use?**
+- Using ARIA in a business or for-profit operation
+- Selling access to ARIA as a service
+- Integrating ARIA into commercial products
+- Using ARIA to generate revenue
 
-**Commercial Licensing:** Contact us for commercial licensing options.
+**Commercial Licensing:** Contact [GitHub](https://github.com/Poolchaos/ARIA) for commercial licensing options.
+
+See [LICENSE](LICENSE) file for full legal text.
+
+**Why This License?**
+We want ARIA to be free for personal use, learning, and research while ensuring commercial users contribute back to its development. This protects the project's sustainability while keeping it accessible to individuals and nonprofits.
 
 ## Testing
 
