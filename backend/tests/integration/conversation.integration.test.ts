@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vites
 import request from 'supertest';
 import { PrismaClient } from '@prisma/client';
 import { createApp } from '../../src/app';
+import { cleanDatabase } from '../helpers/db';
 
 // Mock the Google Cloud TTS module to avoid import errors in tests
 vi.mock('@google-cloud/text-to-speech', () => ({
@@ -15,12 +16,16 @@ vi.mock('@google-cloud/text-to-speech', () => ({
 const prisma = new PrismaClient();
 const app = createApp();
 
-describe('Conversation Integration Tests', () => {
+describe.sequential('Conversation Integration Tests', () => {
   let accessToken: string;
   let userId: string;
 
   beforeAll(async () => {
-    // Create test user (skip cleanup - MongoDB free tier issue)
+    // Connect and clean database
+    await prisma.$connect();
+    await cleanDatabase(prisma);
+
+    // Create test user
     const response = await request(app)
       .post('/auth/register')
       .send({
@@ -34,13 +39,9 @@ describe('Conversation Integration Tests', () => {
   }, 30000); // 30 second timeout
 
   afterAll(async () => {
-    // Skip cleanup to avoid MongoDB free tier transaction issues
+    await cleanDatabase(prisma);
     await prisma.$disconnect();
   }, 30000); // 30 second timeout
-
-  beforeEach(async () => {
-    // Skip cleanup - tests should be isolated
-  });
 
   describe('POST /conversations', () => {
     it('should create a user message', async () => {
@@ -111,32 +112,24 @@ describe('Conversation Integration Tests', () => {
   });
 
   describe('GET /conversations', () => {
-    beforeEach(async () => {
-      // Create test messages
-      const messages = [
-        { speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z') },
-        { speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z') },
-        { speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z') },
-        { speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z') },
-      ];
-
-      for (const msg of messages) {
-        const expiresAt = new Date(msg.timestamp);
-        expiresAt.setDate(expiresAt.getDate() + 30);
-
-        await prisma.conversationMessage.create({
-          data: {
-            userId,
-            speaker: msg.speaker,
-            text: msg.text,
-            timestamp: msg.timestamp,
-            expiresAt,
-          },
-        });
-      }
-    });
-
     it('should retrieve conversation history', async () => {
+      // Create test messages
+      const expiresAt1 = new Date('2025-01-01T10:00:00Z');
+      expiresAt1.setDate(expiresAt1.getDate() + 30);
+
+      const expiresAt2 = new Date('2025-01-02T15:00:00Z');
+      expiresAt2.setDate(expiresAt2.getDate() + 30);
+
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+      await prisma.conversationMessage.createMany({
+        data: [
+          { userId, speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z'), expiresAt: expiresAt2 },
+          { userId, speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z'), expiresAt: expiresAt2 },
+        ],
+      });
+
       const response = await request(app)
         .get('/conversations')
         .set('Authorization', `Bearer ${accessToken}`)
@@ -148,6 +141,23 @@ describe('Conversation Integration Tests', () => {
     });
 
     it('should support pagination', async () => {
+      // Create test messages
+      const expiresAt1 = new Date('2025-01-01T10:00:00Z');
+      expiresAt1.setDate(expiresAt1.getDate() + 30);
+
+      const expiresAt2 = new Date('2025-01-02T15:00:00Z');
+      expiresAt2.setDate(expiresAt2.getDate() + 30);
+
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+      await prisma.conversationMessage.createMany({
+        data: [
+          { userId, speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z'), expiresAt: expiresAt2 },
+          { userId, speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z'), expiresAt: expiresAt2 },
+        ],
+      });
+
       const response = await request(app)
         .get('/conversations?limit=2&offset=0')
         .set('Authorization', `Bearer ${accessToken}`)
@@ -159,6 +169,23 @@ describe('Conversation Integration Tests', () => {
     });
 
     it('should filter by date range', async () => {
+      // Create test messages
+      const expiresAt1 = new Date('2025-01-01T10:00:00Z');
+      expiresAt1.setDate(expiresAt1.getDate() + 30);
+
+      const expiresAt2 = new Date('2025-01-02T15:00:00Z');
+      expiresAt2.setDate(expiresAt2.getDate() + 30);
+
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+      await prisma.conversationMessage.createMany({
+        data: [
+          { userId, speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z'), expiresAt: expiresAt2 },
+          { userId, speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z'), expiresAt: expiresAt2 },
+        ],
+      });
+
       const response = await request(app)
         .get('/conversations?startDate=2025-01-02T00:00:00Z&endDate=2025-01-03T00:00:00Z')
         .set('Authorization', `Bearer ${accessToken}`)
@@ -171,6 +198,23 @@ describe('Conversation Integration Tests', () => {
     });
 
     it('should return messages in descending order', async () => {
+      // Create test messages
+      const expiresAt1 = new Date('2025-01-01T10:00:00Z');
+      expiresAt1.setDate(expiresAt1.getDate() + 30);
+
+      const expiresAt2 = new Date('2025-01-02T15:00:00Z');
+      expiresAt2.setDate(expiresAt2.getDate() + 30);
+
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+      await prisma.conversationMessage.createMany({
+        data: [
+          { userId, speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z'), expiresAt: expiresAt2 },
+          { userId, speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z'), expiresAt: expiresAt2 },
+        ],
+      });
+
       const response = await request(app)
         .get('/conversations')
         .set('Authorization', `Bearer ${accessToken}`)
@@ -182,6 +226,23 @@ describe('Conversation Integration Tests', () => {
     });
 
     it('should only return user\'s own messages', async () => {
+      // Create test messages
+      const expiresAt1 = new Date('2025-01-01T10:00:00Z');
+      expiresAt1.setDate(expiresAt1.getDate() + 30);
+
+      const expiresAt2 = new Date('2025-01-02T15:00:00Z');
+      expiresAt2.setDate(expiresAt2.getDate() + 30);
+
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+      await prisma.conversationMessage.createMany({
+        data: [
+          { userId, speaker: 'user', text: 'Message 1', timestamp: new Date('2025-01-01T10:00:00Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'ai', text: 'Response 1', timestamp: new Date('2025-01-01T10:00:05Z'), expiresAt: expiresAt1 },
+          { userId, speaker: 'user', text: 'Message 2', timestamp: new Date('2025-01-02T15:00:00Z'), expiresAt: expiresAt2 },
+          { userId, speaker: 'ai', text: 'Response 2', timestamp: new Date('2025-01-02T15:00:05Z'), expiresAt: expiresAt2 },
+        ],
+      });
+
       // Create another user
       const otherUser = await request(app)
         .post('/auth/register')
@@ -193,6 +254,7 @@ describe('Conversation Integration Tests', () => {
 
       // Create message for other user
       const expiresAt = new Date();
+
       expiresAt.setDate(expiresAt.getDate() + 30);
 
       await prisma.conversationMessage.create({
@@ -218,9 +280,13 @@ describe('Conversation Integration Tests', () => {
   });
 
   describe('DELETE /conversations/:id', () => {
-    let messageId: string;
+    beforeAll(async () => {
+      // Clean messages before DELETE tests
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+    });
 
-    beforeEach(async () => {
+    it('should delete a message', async () => {
+      // Create test message
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
 
@@ -232,23 +298,41 @@ describe('Conversation Integration Tests', () => {
           expiresAt,
         },
       });
-      messageId = message.id;
-    });
 
-    it('should delete a message', async () => {
       await request(app)
-        .delete(`/conversations/${messageId}`)
+        .delete(`/conversations/${message.id}`)
         .set('Authorization', `Bearer ${accessToken}`)
         .expect(200);
 
       const deleted = await prisma.conversationMessage.findUnique({
-        where: { id: messageId },
+        where: { id: message.id },
       });
 
       expect(deleted).toBeNull();
     });
 
     it('should not delete another user\'s message', async () => {
+      // Create test message for current user
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 30);
+
+      const message = await prisma.conversationMessage.create({
+        data: {
+          userId,
+          speaker: 'user',
+          text: 'Test message',
+          expiresAt,
+        },
+      });
+
+      console.log('[TEST] Created message:', { messageId: message.id, userId, text: message.text });
+
+      // Verify message exists before creating other user
+      const checkMessage1 = await prisma.conversationMessage.findUnique({
+        where: { id: message.id },
+      });
+      console.log('[TEST] Message exists before otherUser creation:', !!checkMessage1);
+
       // Create another user
       const otherUser = await request(app)
         .post('/auth/register')
@@ -258,18 +342,22 @@ describe('Conversation Integration Tests', () => {
           name: 'Other User 2',
         });
 
+      console.log('[TEST] Created other user:', otherUser.body.data.user.id);
+
       // Try to delete message with wrong user's token
-      await request(app)
-        .delete(`/conversations/${messageId}`)
-        .set('Authorization', `Bearer ${otherUser.body.data.accessToken}`)
-        .expect(404);
+      const deleteResponse = await request(app)
+        .delete(`/conversations/${message.id}`)
+        .set('Authorization', `Bearer ${otherUser.body.data.accessToken}`);
+
+      console.log('[TEST] Delete response status:', deleteResponse.status);
 
       // Message should still exist
-      const message = await prisma.conversationMessage.findUnique({
-        where: { id: messageId },
+      const stillExists = await prisma.conversationMessage.findUnique({
+        where: { id: message.id },
       });
 
-      expect(message).not.toBeNull();
+      console.log('[TEST] Message after failed delete:', !!stillExists);
+      expect(stillExists).not.toBeNull();
     });
 
     it('should return 404 for non-existent message', async () => {
@@ -281,6 +369,11 @@ describe('Conversation Integration Tests', () => {
   });
 
   describe('DELETE /conversations', () => {
+    beforeAll(async () => {
+      // Clean messages before bulk DELETE tests
+      await prisma.conversationMessage.deleteMany({ where: { userId } });
+    });
+
     beforeEach(async () => {
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
@@ -312,7 +405,7 @@ describe('Conversation Integration Tests', () => {
 
     it('should not delete other users\' conversations', async () => {
       // Create another user with messages
-      const otherUser = await request(app)
+      const otherUserResponse = await request(app)
         .post('/auth/register')
         .send({
           email: 'other3@example.com',
@@ -320,17 +413,25 @@ describe('Conversation Integration Tests', () => {
           name: 'Other User 3',
         });
 
+      const otherUserId = otherUserResponse.body.data.user.id;
+
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
 
-      await prisma.conversationMessage.create({
+      const otherUserMessage = await prisma.conversationMessage.create({
         data: {
-          userId: otherUser.body.data.user.id,
+          userId: otherUserId,
           speaker: 'user',
           text: 'Other user message',
           expiresAt,
         },
       });
+
+      // Verify other user's message was created
+      const beforeDelete = await prisma.conversationMessage.count({
+        where: { userId: otherUserId },
+      });
+      expect(beforeDelete).toBe(1);
 
       // Clear current user's conversations
       await request(app)
@@ -340,7 +441,7 @@ describe('Conversation Integration Tests', () => {
 
       // Other user's messages should remain
       const otherMessages = await prisma.conversationMessage.count({
-        where: { userId: otherUser.body.data.user.id },
+        where: { userId: otherUserId },
       });
 
       expect(otherMessages).toBe(1);

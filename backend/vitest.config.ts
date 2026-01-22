@@ -5,6 +5,12 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    globalSetup: './tests/globalSetup.ts',
+    env: {
+      JWT_ACCESS_SECRET: 'test-jwt-secret-for-testing-only',
+      JWT_REFRESH_SECRET: 'test-refresh-secret-for-testing-only',
+      NODE_ENV: 'test',
+    },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

@@ -21,25 +21,19 @@ ARIA is a self-hosted voice assistant designed for small households (2-5 members
 
 ## Features
 
-### Voice Interaction
-- **Natural Conversation:** Wake-word activation ("Hi ARIA"), voice command confirmation flow
-- **Neural Voice Synthesis:** Azure/Google TTS with natural neural voices (optional, free tier available)
-- **Audio-Reactive Visualization:** Real-time soundwave particles synced to ARIA's speech
-- **Smart Echo Prevention:** Filters self-hearing to prevent infinite loops
-- **Voice Activity Detection:** Interrupts supported, continuous listening mode
-
-### User Experience
+- **Natural Voice Interaction:** Wake-word activation, voice command confirmation, neural voice synthesis
+- **Audio-Reactive UI:** Real-time soundwave visualization synced to voice
 - **Particle-Based Auth:** Beautiful animated login/register with voice guidance
-- **Confirmation Flow:** Voice or click to confirm/retry/cancel commands
 - **Multi-User Support:** Separate personal data, shared household resources
-- **Mobile-First UI:** Responsive design with light/dark themes
-- **Privacy-First:** Self-hosted, zero telemetry, you own your data
-
-### Integrations
+- **Self-Hosted & Private:** Zero telemetry, all data stays local, you own your data
 - **Multi-LLM Support:** Claude, Gemini, OpenAI, or local models (Ollama)
-- **TTS Options:** Azure TTS (natural), Google TTS (natural), or Web Speech API (fallback)
-- **Intent Recognition:** LLM-powered command understanding and routing
-- **Action Handlers:** Weather, navigation, settings, calendar, shopping lists (expandable)
+- **Flexible TTS:** Azure/Google neural voices or browser Web Speech API
+
+## Screenshots
+
+| Login | Voice Selection | Dashboard |
+|-------|-----------------|-----------|
+| ![Login Screen](docs/screenshots/1.login.jpg) | ![Voice Selection](docs/screenshots/2.%20choose%20voice.jpg) | ![Dashboard](docs/screenshots/3.dashboard.jpg) |
 
 ## Tech Stack
 
@@ -123,51 +117,9 @@ Azure Cognitive Services Text-to-Speech provides natural, human-like voice for A
 
 **Without Azure:** ARIA automatically falls back to browser's Web Speech API (works but sounds robotic).
 
-**Features with Azure:**
-- Natural neural voices (Jenny Neural - warm, friendly female)
-- Emotional expression (cheerful, empathetic, calm)
-- Audio-reactive particle visualization synced to voice
-- SSML control for rate, pitch, volume
+## Development
 
-## Development Status
-
-**Phase 0: Foundations** ✅ **COMPLETED**
-- ✅ Docker Compose orchestration (MongoDB, Redis, backend, frontend, agent)
-- ✅ MongoDB replica set for transactions
-- ✅ Authentication system (JWT with refresh tokens)
-- ✅ Tailwind CSS v4 with custom theme
-- ✅ Backend integration tests (15/15 passing)
-
-**Phase 0.75: Particle Voice Authentication** ✅ **COMPLETED**
-- ✅ Particle-based login/register with voice guidance
-- ✅ 5 dynamic particle formations (soundwave, field, button, loading, scattered)
-- ✅ Azure TTS integration with neural voices (optional, free tier)
-- ✅ Audio-reactive soundwave visualization (12-bar equalizer)
-- ✅ Web Audio API frequency analysis in real-time
-- ✅ Voice permission modal with localStorage persistence
-- ✅ Smooth state machine with conversational prompts
-- ✅ Emotion-based speech modulation (happy, calm, empathetic)
-
-**Phase 1: Voice Command System** ✅ **COMPLETED**
-- ✅ Wake-word detection ("Hi ARIA" / "Hey ARIA")
-- ✅ Voice command confirmation flow (say/click yes/no/cancel)
-- ✅ LLM-powered intent recognition and routing
-- ✅ Action handlers (weather, navigation, settings, general)
-- ✅ Echo prevention (ARIA doesn't hear herself)
-- ✅ Timeout management (15-second confirmation window)
-- ✅ State machine with proper cleanup and reset
-- ✅ Comprehensive logging for debugging
-
-**Phase 2: Enhanced Capabilities** 🚧 **IN PROGRESS**
-- 🚧 Voice Activity Detection (VAD) for interrupts
-- 🚧 Conversation transcript storage (30-day retention)
-- 🚧 Dynamic AI tone variations
-- 🚧 User preference learning system
-- 🚧 Calendar integration (shared household events)
-- 🚧 Shopping list management
-- 🚧 Task tracking and reminders
-
-See [Project Plan](docs/plans/project-plan.md) for detailed roadmap.
+ARIA is actively developed. See [Project Plan](docs/plans/project-plan.md) for detailed roadmap.
 
 ## License
 
@@ -190,35 +142,19 @@ Copyright (c) 2025 Phillip-Juan van der Berg
 
 See [LICENSE](LICENSE) file for full legal text.
 
-**Why This License?**
-We want ARIA to be free for personal use, learning, and research while ensuring commercial users contribute back to its development. This protects the project's sustainability while keeping it accessible to individuals and nonprofits.
-
 ## Testing
 
-ARIA includes a comprehensive testing suite for the frontend voice interface.
-
-### Unit Tests (Vitest)
-Tests logic, hooks, and components in isolation using a simulated browser environment.
-
 ```bash
-cd frontend
-npm test
-```
+# Frontend (React + Vitest)
+cd frontend && npm test
 
-### End-to-End Tests (Playwright)
-Tests the full application flow in a real browser instance, injecting a "Virtual Voice" to simulate user speech.
+# Backend (Node + Vitest)  
+cd backend && npm test
 
-```bash
-cd frontend
-npx playwright test
+# Agent (Python + Pytest)
+cd agent && pip install -r requirements.txt && pytest
 ```
 
 ## Contributing
 
-This project follows strict development standards. See [Core Rules](docs/_rules/core_rules.md) for:
-- Code style guidelines
-- Git workflow
-- Testing requirements
-- PR process
-
-**We welcome contributions!** Please open an issue first to discuss major changes.
+See [Core Rules](docs/_rules/core_rules.md) for development standards. Please open an issue to discuss major changes before submitting a PR.

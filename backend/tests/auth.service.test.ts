@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';
 import { PrismaClient } from '@prisma/client';
 import {
   register,
@@ -9,6 +9,7 @@ import {
   joinHousehold,
 } from '../src/services/auth.service';
 import { verifyAccessToken, verifyRefreshToken } from '../src/utils/jwt';
+import { cleanDatabase } from './helpers/db';
 
 const prisma = new PrismaClient();
 
@@ -17,12 +18,20 @@ const TEST_PASSWORD = 'SecureTestPass123!';
 const TEST_PASSWORD_ALT = 'AnotherTestPass456!';
 
 describe('Auth Service', () => {
-  beforeEach(async () => {
-    // Skip cleanup - MongoDB free tier doesn't support transactions
+  beforeAll(async () => {
+    // Connect to test database
+    await prisma.$connect();
   });
 
-  afterEach(async () => {
-    // Skip cleanup - tests should use unique emails
+  afterAll(async () => {
+    // Cleanup and disconnect
+    await cleanDatabase(prisma);
+    await prisma.$disconnect();
+  });
+
+  beforeEach(async () => {
+    // Clean database before each test
+    await cleanDatabase(prisma);
   });
 
   describe('register', () => {
