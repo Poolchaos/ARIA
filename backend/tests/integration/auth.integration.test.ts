@@ -1,30 +1,38 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import request from 'supertest';
 import { PrismaClient } from '@prisma/client';
 import { app } from '../../src/app';
+import { cleanDatabase } from '../helpers/db';
+
+// Mock the Google Cloud TTS module to avoid import errors in tests
+vi.mock('@google-cloud/text-to-speech', () => ({
+  v1: {
+    TextToSpeechClient: vi.fn().mockImplementation(() => ({
+      synthesizeSpeech: vi.fn().mockResolvedValue([{ audioContent: Buffer.from('') }]),
+    })),
+  },
+}));
 
 const prisma = new PrismaClient();
 
 describe('Authentication Integration Tests', () => {
   beforeAll(async () => {
-    // Ensure clean database state
-    await prisma.refreshToken.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.household.deleteMany();
-  });
+    // Connect to test database
+    await prisma.$connect();
+    await cleanDatabase(prisma);
+  }, 30000);
 
   afterAll(async () => {
+    await cleanDatabase(prisma);
     await prisma.$disconnect();
-  });
-
-  beforeEach(async () => {
-    // Clean up before each test
-    await prisma.refreshToken.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.household.deleteMany();
-  });
+  }, 30000);
 
   describe('POST /auth/register', () => {
+    beforeEach(async () => {
+      // Clean database before each register test
+      await cleanDatabase(prisma);
+    });
+
     it('should register a new user and create household', async () => {
       const response = await request(app)
         .post('/auth/register')
@@ -104,7 +112,8 @@ describe('Authentication Integration Tests', () => {
     });
 
     it('should reject duplicate email registration', async () => {
-      await request(app)
+      // First registration should succeed
+      const firstResponse = await request(app)
         .post('/auth/register')
         .send({
           email: 'duplicate@example.com',
@@ -113,6 +122,15 @@ describe('Authentication Integration Tests', () => {
         })
         .expect(201);
 
+      expect(firstResponse.body.success).toBe(true);
+
+      // Verify user exists in database
+      const userInDb = await prisma.user.findUnique({
+        where: { email: 'duplicate@example.com' },
+      });
+      expect(userInDb).not.toBeNull();
+
+      // Second registration with same email should fail
       const response = await request(app)
         .post('/auth/register')
         .send({
@@ -128,7 +146,8 @@ describe('Authentication Integration Tests', () => {
 
   describe('POST /auth/login', () => {
     beforeEach(async () => {
-      // Create test user
+      // Clean database and create test user
+      await cleanDatabase(prisma);
       await request(app)
         .post('/auth/register')
         .send({
@@ -182,6 +201,8 @@ describe('Authentication Integration Tests', () => {
     let refreshToken: string;
 
     beforeEach(async () => {
+      //  Clean database before creating test user
+      await cleanDatabase(prisma);
       const response = await request(app)
         .post('/auth/register')
         .send({
@@ -218,6 +239,8 @@ describe('Authentication Integration Tests', () => {
     let refreshToken: string;
 
     beforeEach(async () => {
+      // Clean database before creating test user
+      await cleanDatabase(prisma);
       const response = await request(app)
         .post('/auth/register')
         .send({
@@ -250,6 +273,8 @@ describe('Authentication Integration Tests', () => {
     let userId: string;
 
     beforeEach(async () => {
+      // Clean database before creating test user
+      await cleanDatabase(prisma);
       const response = await request(app)
         .post('/auth/register')
         .send({

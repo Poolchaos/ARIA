@@ -1,3 +1,6 @@
+// Copyright (c) 2025 Phillip-Juan van der Berg (https://github.com/Poolchaos/ARIA)
+// Licensed under PolyForm Noncommercial License 1.0.0
+// Commercial use forbidden without explicit permission from Phillip-Juan van der Berg
 import { PrismaClient } from '@prisma/client';
 import { hashPassword, verifyPassword } from '../utils/password';
 import { generateAccessToken, generateRefreshToken, getRefreshTokenExpiry } from '../utils/jwt';
@@ -43,11 +46,11 @@ export async function register(input: RegisterInput) {
     throw new Error('User with this email already exists');
   }
 
-  let householdId: string;
+  let householdId: string | undefined;
   let role = 'member';
 
+  // Check if joining existing household
   if (inviteCode) {
-    // Join existing household
     const household = await prisma.household.findUnique({
       where: { inviteCode },
     });
@@ -58,47 +61,56 @@ export async function register(input: RegisterInput) {
 
     householdId = household.id;
   } else {
-    // Create new household (user becomes admin)
-    const newHousehold = await prisma.household.create({
-      data: {
-        name: `${name}'s Household`,
-        inviteCode: generateInviteCode(),
-        createdById: 'temp', // Will update after user creation
-      },
-    });
-
-    householdId = newHousehold.id;
+    // Will create new household in transaction
     role = 'admin';
   }
 
   // Hash password
   const passwordHash = await hashPassword(password);
 
-  // Create user
-  const user = await prisma.user.create({
-    data: {
-      email,
-      passwordHash,
-      name,
-      phoneticName,
-      role,
-      householdId,
-    },
-  });
+  // Create user and household (if needed) in a transaction
+  const user = await prisma.$transaction(async (tx) => {
+    let finalHouseholdId = householdId;
 
-  console.log('[auth.service] User created:', { id: user.id, email: user.email, name: user.name, phoneticName: user.phoneticName });
+    // Create new household if no invite code was provided
+    if (!householdId) {
+      const newHousehold = await tx.household.create({
+        data: {
+          name: `${name}'s Household`,
+          inviteCode: generateInviteCode(),
+          createdById: 'temp', // Will update after user creation
+        },
+      });
+      finalHouseholdId = newHousehold.id;
+    }
 
-  // Update household createdById if new household
-  if (role === 'admin') {
-    await prisma.household.update({
-      where: { id: householdId },
-      data: { createdById: user.id },
+    const newUser = await tx.user.create({
+      data: {
+        email,
+        passwordHash,
+        name,
+        phoneticName,
+        role,
+        householdId: finalHouseholdId!,
+      },
     });
-  }
+
+    console.log('[auth.service] User created:', { id: newUser.id, email: newUser.email, name: newUser.name, phoneticName: newUser.phoneticName });
+
+    // Update household createdById if new household
+    if (role === 'admin' && finalHouseholdId) {
+      await tx.household.update({
+        where: { id: finalHouseholdId },
+        data: { createdById: newUser.id },
+      });
+    }
+
+    return newUser;
+  });
 
   // Generate tokens
   const tokenId = generateTokenId();
-  const accessToken = generateAccessToken(user.id, householdId, role);
+  const accessToken = generateAccessToken(user.id, user.householdId, role);
   const refreshToken = generateRefreshToken(user.id, tokenId);
 
   // Store refresh token

@@ -1,0 +1,767 @@
+
+> aria-backend@1.0.0 test
+> vitest --run
+
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/Workspace/Artemis-Innovations/ARIA/backend[39m
+
+Starting MongoDB Memory Server...
+MongoDB Memory Server started
+MongoDB URI: mongodb://127.0.0.1:65479/aria-test?replicaSet=testset
+ [32m✓[39m tests/jwt.test.ts [2m ([22m[2m9 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register new user and create household as admin[22m[39m
+[auth.service] Register called with: {
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register new user and create household as admin[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef403'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register new user and create household as admin[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef403'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef402'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register user with invite code as member[22m[39m
+[auth.service] Register called with: {
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [32m'TESTCODE'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register user with invite code as member[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef406'[39m,
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould register user with invite code as member[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef406'[39m,
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'member'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef405'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould reject duplicate email[22m[39m
+[auth.service] Register called with: {
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould reject duplicate email[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef409'[39m,
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould reject duplicate email[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef409'[39m,
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef408'[39m
+}
+[auth.service] Register called with: {
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User Two'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mregister[2m > [22m[2mshould reject invalid invite code[22m[39m
+[auth.service] Register called with: {
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [32m'INVALID'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould login with correct credentials[22m[39m
+[auth.service] Register called with: {
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[22m[39m
+2026-01-22T09:00:31.841Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'conversation-test@example.com'[39m,
+  name: [32m'Conversation Tester'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould login with correct credentials[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef40f'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register a new user and create household[22m[39m
+2026-01-22T09:00:31.887Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould login with correct credentials[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef40f'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef40e'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef413'[39m,
+  email: [32m'conversation-test@example.com'[39m,
+  name: [32m'Conversation Tester'[39m,
+  phoneticName: [1mnull[22m
+}
+
+ [32m✓[39m tests/password.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 792[2mms[22m[39m
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef413'[39m,
+  email: [32m'conversation-test@example.com'[39m,
+  name: [32m'Conversation Tester'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef412'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register a new user and create household[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e72fc8e5dc1913eef416'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mPOST /conversations[2m > [22m[2mshould create a user message[22m[39m
+2026-01-22T09:00:31.988Z - POST /conversations
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register a new user and create household[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e72fc8e5dc1913eef416'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e72fc8e5dc1913eef415'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mPOST /conversations[2m > [22m[2mshould create an AI message with metadata[22m[39m
+2026-01-22T09:00:32.022Z - POST /conversations
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mPOST /conversations[2m > [22m[2mshould reject message without authentication[22m[39m
+2026-01-22T09:00:32.034Z - POST /conversations
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mPOST /conversations[2m > [22m[2mshould reject message with invalid speaker[22m[39m
+2026-01-22T09:00:32.041Z - POST /conversations
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mPOST /conversations[2m > [22m[2mshould reject message without text[22m[39m
+2026-01-22T09:00:32.049Z - POST /conversations
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould reject wrong password[22m[39m
+[auth.service] Register called with: {
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould retrieve conversation history[22m[39m
+2026-01-22T09:00:32.065Z - GET /conversations
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+2026-01-22T09:00:32.069Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'admin@example.com'[39m,
+  name: [32m'Admin User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould support pagination[22m[39m
+2026-01-22T09:00:32.112Z - GET /conversations
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould filter by date range[22m[39m
+2026-01-22T09:00:32.153Z - GET /conversations
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould reject wrong password[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef429'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef42b'[39m,
+  email: [32m'admin@example.com'[39m,
+  name: [32m'Admin User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogin[2m > [22m[2mshould reject wrong password[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef429'[39m,
+  email: [32m'test@example.com'[39m,
+  name: [32m'Test User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef428'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould return messages in descending order[22m[39m
+2026-01-22T09:00:32.188Z - GET /conversations
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef42b'[39m,
+  email: [32m'admin@example.com'[39m,
+  name: [32m'Admin User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef42a'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+2026-01-22T09:00:32.204Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [32m'01276FCF'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould only return user's own messages[22m[39m
+2026-01-22T09:00:32.233Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'other@example.com'[39m,
+  name: [32m'Other User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef436'[39m,
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould register user with invite code[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef436'[39m,
+  email: [32m'member@example.com'[39m,
+  name: [32m'Member User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'member'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef42a'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould only return user's own messages[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef439'[39m,
+  email: [32m'other@example.com'[39m,
+  name: [32m'Other User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould only return user's own messages[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef439'[39m,
+  email: [32m'other@example.com'[39m,
+  name: [32m'Other User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef438'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mrefreshAccessToken[2m > [22m[2mshould generate new access token with valid refresh token[22m[39m
+[auth.service] Register called with: {
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould reject registration with invalid email[22m[39m
+2026-01-22T09:00:32.361Z - POST /auth/register
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould reject registration with weak password[22m[39m
+2026-01-22T09:00:32.419Z - POST /auth/register
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mGET /conversations[2m > [22m[2mshould only return user's own messages[22m[39m
+2026-01-22T09:00:32.451Z - GET /conversations
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mrefreshAccessToken[2m > [22m[2mshould generate new access token with valid refresh token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef43d'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould reject duplicate email registration[22m[39m
+2026-01-22T09:00:32.482Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mrefreshAccessToken[2m > [22m[2mshould generate new access token with valid refresh token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef43d'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef43c'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould reject duplicate email registration[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef441'[39m,
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/register[2m > [22m[2mshould reject duplicate email registration[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef441'[39m,
+  email: [32m'duplicate@example.com'[39m,
+  name: [32m'User One'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef440'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould delete a message[22m[39m
+2026-01-22T09:00:32.619Z - DELETE /conversations/6971e730c8e5dc1913eef43f
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould not delete another user's message[22m[39m
+2026-01-22T09:00:32.653Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'other2@example.com'[39m,
+  name: [32m'Other User 2'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogout[2m > [22m[2mshould delete refresh token from database[22m[39m
+[auth.service] Register called with: {
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould not delete another user's message[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef445'[39m,
+  email: [32m'other2@example.com'[39m,
+  name: [32m'Other User 2'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould login with correct credentials[22m[39m
+2026-01-22T09:00:32.758Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould not delete another user's message[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef445'[39m,
+  email: [32m'other2@example.com'[39m,
+  name: [32m'Other User 2'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef444'[39m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogout[2m > [22m[2mshould delete refresh token from database[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef448'[39m,
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/auth.service.test.ts[2m > [22m[2mAuth Service[2m > [22m[2mlogout[2m > [22m[2mshould delete refresh token from database[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef448'[39m,
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef447'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould login with correct credentials[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef44b'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould login with correct credentials[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef44b'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef44a'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould login with correct credentials[22m[39m
+2026-01-22T09:00:32.862Z - POST /auth/login
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould not delete another user's message[22m[39m
+2026-01-22T09:00:32.880Z - DELETE /conversations/6971e730c8e5dc1913eef443
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations/:id[2m > [22m[2mshould return 404 for non-existent message[22m[39m
+2026-01-22T09:00:32.894Z - DELETE /conversations/507f1f77bcf86cd799439011
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations[2m > [22m[2mshould clear all user conversations[22m[39m
+2026-01-22T09:00:32.908Z - DELETE /conversations
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations[2m > [22m[2mshould not delete other users' conversations[22m[39m
+2026-01-22T09:00:32.924Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'other3@example.com'[39m,
+  name: [32m'Other User 3'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with incorrect password[22m[39m
+2026-01-22T09:00:32.979Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations[2m > [22m[2mshould not delete other users' conversations[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e730c8e5dc1913eef45c'[39m,
+  email: [32m'other3@example.com'[39m,
+  name: [32m'Other User 3'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations[2m > [22m[2mshould not delete other users' conversations[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e730c8e5dc1913eef45c'[39m,
+  email: [32m'other3@example.com'[39m,
+  name: [32m'Other User 3'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e730c8e5dc1913eef45a'[39m
+}
+
+[90mstdout[2m | tests/integration/conversation.integration.test.ts[2m > [22m[2mConversation Integration Tests[2m > [22m[2mDELETE /conversations[2m > [22m[2mshould not delete other users' conversations[22m[39m
+2026-01-22T09:00:33.035Z - DELETE /conversations
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with incorrect password[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef461'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+ [32m✓[39m tests/auth.service.test.ts [2m ([22m[2m15 tests[22m[2m)[22m[33m 1817[2mms[22m[39m
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with incorrect password[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef461'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef460'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with incorrect password[22m[39m
+2026-01-22T09:00:33.096Z - POST /auth/login
+
+ [33m❯[39m tests/integration/conversation.integration.test.ts [2m ([22m[2m15 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[33m 1337[2mms[22m[39m
+[31m   [33m❯[31m tests/integration/conversation.integration.test.ts[2m > [22mConversation Integration Tests[2m > [22mGET /conversations[2m > [22mshould only return user's own messages[39m
+[31m     → expected [] to have a length of 4 but got +0[39m
+[31m   [33m❯[31m tests/integration/conversation.integration.test.ts[2m > [22mConversation Integration Tests[2m > [22mDELETE /conversations/:id[2m > [22mshould delete a message[39m
+[31m     → expected 200 "OK", got 404 "Not Found"[39m
+[31m   [33m❯[31m tests/integration/conversation.integration.test.ts[2m > [22mConversation Integration Tests[2m > [22mDELETE /conversations/:id[2m > [22mshould not delete another user's message[39m
+[31m     → expected null not to be null[39m
+[31m   [33m❯[31m tests/integration/conversation.integration.test.ts[2m > [22mConversation Integration Tests[2m > [22mDELETE /conversations[2m > [22mshould not delete other users' conversations[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with non-existent email[22m[39m
+2026-01-22T09:00:33.148Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with non-existent email[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef464'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with non-existent email[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef464'[39m,
+  email: [32m'login@example.com'[39m,
+  name: [32m'Login User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef463'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/login[2m > [22m[2mshould reject login with non-existent email[22m[39m
+2026-01-22T09:00:33.255Z - POST /auth/login
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould refresh access token with valid refresh token[22m[39m
+2026-01-22T09:00:33.311Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould refresh access token with valid refresh token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef467'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould refresh access token with valid refresh token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef467'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef466'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould refresh access token with valid refresh token[22m[39m
+2026-01-22T09:00:33.393Z - POST /auth/refresh
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould reject invalid refresh token[22m[39m
+2026-01-22T09:00:33.444Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould reject invalid refresh token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef46a'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould reject invalid refresh token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef46a'[39m,
+  email: [32m'refresh@example.com'[39m,
+  name: [32m'Refresh User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef469'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/refresh[2m > [22m[2mshould reject invalid refresh token[22m[39m
+2026-01-22T09:00:33.532Z - POST /auth/refresh
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/logout[2m > [22m[2mshould logout and invalidate refresh token[22m[39m
+2026-01-22T09:00:33.595Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/logout[2m > [22m[2mshould logout and invalidate refresh token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef46d'[39m,
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/logout[2m > [22m[2mshould logout and invalidate refresh token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef46d'[39m,
+  email: [32m'logout@example.com'[39m,
+  name: [32m'Logout User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef46c'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/logout[2m > [22m[2mshould logout and invalidate refresh token[22m[39m
+2026-01-22T09:00:33.711Z - POST /auth/logout
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mPOST /auth/logout[2m > [22m[2mshould logout and invalidate refresh token[22m[39m
+2026-01-22T09:00:33.724Z - POST /auth/refresh
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould access protected route with valid token[22m[39m
+2026-01-22T09:00:33.789Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould access protected route with valid token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e731c8e5dc1913eef470'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould access protected route with valid token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e731c8e5dc1913eef470'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e731c8e5dc1913eef46f'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould access protected route with valid token[22m[39m
+2026-01-22T09:00:33.882Z - GET /health
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access without token[22m[39m
+2026-01-22T09:00:33.932Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access without token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e732c8e5dc1913eef473'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access without token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e732c8e5dc1913eef473'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e732c8e5dc1913eef472'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access without token[22m[39m
+2026-01-22T09:00:34.038Z - GET /health
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access with invalid token[22m[39m
+2026-01-22T09:00:34.092Z - POST /auth/register
+[auth.service] Register called with: {
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  inviteCode: [90mundefined[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access with invalid token[22m[39m
+[auth.service] User created: {
+  id: [32m'6971e732c8e5dc1913eef476'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [1mnull[22m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access with invalid token[22m[39m
+[auth.service] Returning user response from register: {
+  id: [32m'6971e732c8e5dc1913eef476'[39m,
+  email: [32m'protected@example.com'[39m,
+  name: [32m'Protected User'[39m,
+  phoneticName: [90mundefined[39m,
+  role: [32m'admin'[39m,
+  householdId: [32m'6971e732c8e5dc1913eef475'[39m
+}
+
+[90mstdout[2m | tests/integration/auth.integration.test.ts[2m > [22m[2mAuthentication Integration Tests[2m > [22m[2mProtected Routes[2m > [22m[2mshould reject access with invalid token[22m[39m
+2026-01-22T09:00:34.191Z - GET /health
+
+ [33m❯[39m tests/integration/auth.integration.test.ts [2m ([22m[2m15 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 2474[2mms[22m[39m
+[31m   [33m❯[31m tests/integration/auth.integration.test.ts[2m > [22mAuthentication Integration Tests[2m > [22mPOST /auth/register[2m > [22mshould reject duplicate email registration[39m
+[31m     → expected null not to be null[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m55 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 11:00:28
+[2m   Duration [22m 6.17s[2m (transform 652ms, setup 0ms, collect 3.66s, tests 6.44s, environment 2ms, prepare 2.55s)[22m
+

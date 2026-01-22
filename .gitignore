@@ -61,7 +61,7 @@ Thumbs.db
 .Spotlight-V100
 .Trashes
 
-docs/
+_docs/
 backend/google-tts-credentials.json
 temp*.txt
 frontend/playwright-report/

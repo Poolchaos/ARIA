@@ -1,8 +1,12 @@
+// Copyright (c) 2025 Phillip-Juan van der Berg (https://github.com/Poolchaos/ARIA)
+// Licensed under PolyForm Noncommercial License 1.0.0
+// Commercial use forbidden without explicit permission from Phillip-Juan van der Berg
 import express, { Express, Request, Response } from 'express';
 import cors from 'cors';
 import authRoutes from './routes/auth.routes';
 import ttsRoutes from './routes/tts.routes';
 import userRoutes from './routes/user.routes';
+import conversationRoutes from './routes/conversation.routes';
 
 export const createApp = (): Express => {
   const app = express();
@@ -39,6 +43,7 @@ export const createApp = (): Express => {
   app.use('/auth', authRoutes);
   app.use('/tts', ttsRoutes);
   app.use('/user', userRoutes);
+  app.use('/conversations', conversationRoutes);
 
   // 404 handler
   app.use((_req: Request, res: Response) => {
